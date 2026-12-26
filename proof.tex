@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Temporal coherence and minimum null memory},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}PULSE SHAPING \quad / \quad GRAVITATIONAL MEMORY}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\sg}{\mathrm{sg}}
+\begin{document}
+{\Huge\bfseries\color{ink} Can changing the radiation pattern reduce gravitational memory?\par}
+\medskip
+{\large Xinglang Zhang and Zhiqing Cui\par}
+\textit{Independent Researcher and HKUST, respectively. Equal contributions.}
+\subt{An angular cutoff and two time histories}
+Let $x=\cos\theta$. Consider the real retarded-time derivative of an axisymmetric outgoing massless scalar radiation field at null infinity,
+\[
+ A(u,x)=\sum_{j=1}^{r}h_j(u)p_j(x),\qquad
+ \int h_i(u)h_j(u)\dd u=\delta_{ij}.
+\]
+All time functions are real and square integrable. The $p_j$ are real polynomials of degree at most $J$, so the amplitude contains only angular momenta through $J$. The energy distribution in $x$, after integrating out the azimuth and scaling, is
+\[
+ f(x)=\int A(u,x)^2\dd u=\sum_{j=1}^r p_j(x)^2,\qquad
+ \int_{-1}^1 f(x)\dd x=1,\qquad \int_{-1}^1 xf(x)\dd x=\tfrac12 .
+\]
+This fixes the radiated four-momentum in units $c=1$. Only the scalar-driven null contribution to the electric displacement memory is counted. We prescribe outgoing radiation data and do not impose a specific interior source, a remnant history or any constraint on the tensor radiation.
+
+Write $P_\ell$ for the Legendre polynomial with $P_\ell(1)=1$ and put
+\[
+ d_\ell=(\ell-1)\ell(\ell+1)(\ell+2),\qquad
+ \energy(f)=\sum_{\ell=2}^{2J}\frac{\ell+1/2}{d_\ell}
+       \left(\int_{-1}^1P_\ell f\dd x\right)^2.
+\]
+Up to a fixed positive factor, this is the mean squared memory over the sky. Let $E_r(J)$ be its minimum for $r$ time functions. A single time function keeps the angular pattern fixed up to a scalar multiple.
+
+\subt{Open question}
+\textbf{Does $E_2(J)<E_1(J)$ hold for every integer $J\ge3$?}
+
+Two time functions already attain the optimum over arbitrary temporal dependence. We prove equality for $J=1,2$ and strict inequality for $3\le J\le20$. Both costs have excess of order $J^{-3}$ above the optimal value for arbitrary angular measures. These asymptotics leave the strict comparison open.
+\page{2 \quad What the memory measures}
+\subt{The angular operator}
+In the conventions of Ma et al.\ [1, Eqs.\ (39)--(42)], the scalar null term is obtained by inverting $\Delta(\Delta+2)/8$ on the integrated scalar energy flux with the monopole and dipole omitted, then applying two spin-lowering derivatives and a fixed scale. The first operation contributes $8/d_\ell$ and the second has squared multiplier $d_\ell$. Using $\|P_\ell\|_{L^2(-1,1)}^2=1/(\ell+1/2)$ yields the cost on page 1 after dropping constant factors. This separates the null part from ordinary memory as in [2].
+
+For a nonnegative measure $\mu$ of the same mass and first moment use the infinite series in the cost, replacing $f\dd x$ by $\mu$. It converges by $|P_\ell|\le1$. Put
+\[
+ \rho(x)=\tfrac12+\tfrac34 x,\qquad
+ y_\mu(x)=\int_{[-1,x]}(x-t)\big(\mu(\dd t)-\rho(t)\dd t\big).
+\]
+The same formula with $(t-x)$ integrated over $[x,1]$ gives the same function by the two fixed moments. Hence $y_\mu/(1-x^2)$ is bounded on $(-1,1)$, even for atoms at the endpoints. We claim
+\[
+ \boxed{\displaystyle \energy(\mu)=
+   \int_{-1}^{1}\frac{y_\mu(x)^2}{(1-x^2)^2}\dd x .}
+\]
+Indeed $S_\ell=(1-x^2)P_\ell''$ for $\ell\ge2$ form an orthogonal system with $\|S_\ell\|^2=d_\ell/(\ell+1/2)$. This follows by integrating by parts twice and using
+\[
+ ((1-x^2)^2P_\ell'')''=d_\ell P_\ell,
+\]
+obtained from the Legendre equation. The span contains $(1-x^2)$ times every polynomial and is dense in $L^2$. Pairing $y_\mu/(1-x^2)$ with $S_\ell$ gives the moment of $P_\ell$ against $\mu$, since
+\[
+ \int_t^1(x-t)P_\ell''(x)\dd x=
+ (1-t)P_\ell'(1)-P_\ell(1)+P_\ell(t).
+\]
+The affine terms cancel. Parseval gives the identity. It applies as well to differences with zero mass and first moment by using zero affine background. In particular the cost is strictly convex on the fixed-moment slice, by uniqueness of polynomial moments.
+\page{3 \quad The best unrestricted beam}
+The prescribed recoil matters. For radiated momentum fraction $b\in[0,1/3]$ the density $(1+3bx)/2$ is nonnegative and has no angular modes contributing to the memory. With $b=1/2$, the same prescription is negative near the south pole.
+
+\subt{A ring and a hemisphere}
+The unique minimizer over positive measures in our problem is
+\[
+ \mu_*=\tfrac18\delta_0+\rho(x)\mathbf1_{x>0}\dd x,\qquad
+ y_*(x)=-\tfrac18 x(1+x)^2\mathbf1_{x<0}.
+\]
+The atom represents a uniform ring at the equator. The formulas follow by direct integration, including the two moment checks. For another feasible measure $\mu$, set $z=y_\mu-y_*$. Then $z(x)\ge0$ for $x<0$, since $\mu_*$ puts no mass there. Thus
+\[
+ \energy(\mu)-\energy_*=
+ \int_{-1}^1\frac{z^2}{(1-x^2)^2}\dd x+
+  2\int_{-1}^0\frac{y_*z}{(1-x^2)^2}\dd x
+ \ \ge\ \int_{-1}^1\frac{z^2}{(1-x^2)^2}\dd x .
+\]
+Strict convexity gives uniqueness. The value is
+\[
+ \energy_*=\frac1{64}\int_{-1}^0 \frac{x^2(1+x)^2}{(1-x)^2}\dd x
+   =\frac{25}{192}-\frac{3\log2}{16}=0.00024323697834\ldots
+\]
+
+\subt{A spectral obstruction at every cutoff}
+In the squared norm of $z/(1-x^2)$, all modes above $2J$ come entirely from $\mu_*$. The atom has moments $P_{2m}(0)/8=(-1)^m\binom{2m}{m}4^{-m}/8$ on the even subsequence and zero on the odd subsequence. Stirling's formula and summation give its tail
+\[
+ \sum_{m>J}\frac{2m+1/2}{64\,d_{2m}}P_{2m}(0)^2
+ \sim \frac1{1536\pi J^3}.
+\]
+The $L^2$ background contributes $O(J^{-4})$ to its own tail by Parseval for Legendre polynomials. Cauchy--Schwarz makes the mixed term $o(J^{-3})$. Hence
+$\liminf J^3(E_2(J)-\energy_*)\ge1/(1536\pi)$.
+\page{4 \quad A single waveform matches the order}
+Here and on page 5 all bounds are uniform for large integers $n$. Put $\phi=\arcsin x$ and work on the circle of period $2\pi$. Let $K_n$ be the positive-mass kernel obtained by normalizing
+\[
+ \left[\frac{\sin(n\phi/2)}{\sin(\phi/2)}\right]^{10}
+\]
+to have integral one. Its degree is $5(n-1)$. On $[-\pi,\pi]$,
+\[
+ K_n(\phi)\le C n(1+n|\phi|)^{-10},\qquad
+ K_n(\phi)\ge c n\quad (|\phi|\le 1/n).
+\]
+Indeed the unnormalized ratio in absolute value is bounded by $\min(n,\pi/|\phi|)$, and below by $2n/\pi$ on the indicated small interval, giving normalization integral of order $n^9$.
+
+Define two amplitude profiles on the physical interval by
+\[
+ B(x)=(K_n*b)(\phi),\quad b(t)=\sqrt{\rho(\sin t)}\ \text{if }\sin t>0,
+ \quad b(t)=0\ \text{otherwise},
+\]
+\[
+ S(x)=c_n\,[K_n(\phi)+K_n(\phi-\pi)],\qquad
+ \int_{-1}^1S(x)^2\dd x=1.
+\]
+Convolution uses ordinary integration over a period. Both trigonometric polynomials are invariant under $\phi\mapsto\pi-\phi$, hence are real polynomials in $x$ of degree at most $5(n-1)$ by shifting the origin to $\pi/2$. The spike is even in $x$. The kernel estimates give $c_n\asymp n^{-1/2}$ with $c_n>0$ since $\dd x=\cos\phi\dd\phi$. In particular
+\[
+ 0\le S(x)\le C\sqrt n(1+n|x|)^{-10},\qquad 0\le B\le C .
+\]
+On $x<0$, $B(x)\le C(1+n|x|)^{-9}$ by the tail integral of $K_n$. On $x>0$,
+\[
+ |B(x)-\sqrt{\rho(x)}|\le C n^{-2}+C(1+nx)^{-9}.
+\]
+To see this, extend $\sqrt{\rho(\sin t)}$ smoothly and periodically from the closed upper semicircle where $\sin t\ge0$. The even kernel has second moment $O(n^{-2})$, giving the first term by Taylor's theorem. The discrepancy from this smooth extension is supported at circular distance at least $\arcsin x\ge x$, giving the second term.
+\page{5 \quad Exact recoil and the error estimate}
+Use a single real amplitude $p=d(B+\lambda S)$. For $j=0,1$ write $M_j(g)=\int_{-1}^1 x^jg(x)\dd x$. Page 4 yields
+\[
+ M_0(B^2)=7/8+O(n^{-1}),\quad M_1(B^2)=1/2+O(n^{-2}),
+ \qquad |M_j(BS)|=O(n^{-j-1/2}).
+\]
+Because $M_0(S^2)=1$ and $M_1(S^2)=0$, the equation
+\[
+ (M_0-2M_1)((B+\lambda S)^2)=0
+\]
+is monic quadratic with constant term $-1/8+O(n^{-1})$ and linear coefficient $O(n^{-1/2})$. Choose the positive root, tending to $1/\sqrt8$. Set $d=[2M_1((B+\lambda S)^2)]^{-1/2}=1+O(n^{-3/2})$. Both moments are now exact.
+
+\subt{Leakage south of the equator}
+Write $f=p^2$. With constants independent of $n$,
+\[
+ 0\le f(x)\le Cn(1+n|x|)^{-9}\quad(x<0),\qquad
+ |f(x)-\rho(x)|\le Cn^{-3/2}+Cn(1+nx)^{-9}\quad(x>0).
+\]
+In the second term of the excess on page 3, $2y_*/(1-x^2)^2=|x|/[4(1-x)^2]$ on $x<0$. Inserting $z(x)=\int_{-1}^x(x-t)f(t)\dd t$ there gives
+\[
+ 0\le 2\int_{-1}^0\frac{y_*z}{(1-x^2)^2}\dd x
+ \le \tfrac1{24}\int_{-1}^0|t|^3f(t)\dd t=O(n^{-3}).
+\]
+For the quadratic term integrate twice from the nearest pole, using the right endpoint representation for $x>0$. On $|x|\le1/2$ this gives
+\[
+ |z(x)|\le C n^{-3/2}+ Cn^{-1}(1+n|x|)^{-7}.
+\]
+On $|x|\ge1/2$ the same integration gives $|z(x)|\le Cn^{-3/2}(1-|x|)^2$. Squaring with the weight and integrating costs $O(n^{-3})$ in total. Taking $n=1+\lfloor J/5\rfloor$ proves
+\[
+ cJ^{-3}\le E_2(J)-\energy_*\le E_1(J)-\energy_*\le CJ^{-3}
+\]
+for large $J$. We do not assert a positive lower bound of this order on the difference $E_1-E_2$.
+\page{6 \quad How a strict advantage can be proved}
+\subt{Why two time functions suffice}
+Any square-integrable, degree-$J$ angular history has a positive semidefinite Gram matrix of time coefficients in a real polynomial basis. Its integrated energy density is a sum of real polynomial squares. Conversely every such sum can be realized with orthonormal time functions, even smooth derivatives of disjoint compact pulses.
+
+This cone is exactly the polynomials of degree at most $2J$ nonnegative on the \emph{entire real line}. Factor such a polynomial over $\mathbb C$, taking half the multiplicity of each real zero and one member of each nonreal conjugate pair with multiplicity. Modulus squared of the resulting polynomial, with the required constant, recovers the density. Its real and imaginary parts supply two real amplitudes. In particular a zero outside $[-1,1]$ can be an active constraint, despite the physical angular domain.
+
+The minima exist for $J\ge1$ by compactness of the coefficients under the sum-of-squared-norms condition. The normalized square of $1+x$ is feasible. The two-function optimal density is unique by strict convexity. Therefore $E_2=E_1$ exactly when that density is a polynomial square.
+
+\subt{Dual contacts on the real line}
+Define
+\[
+ K(x,t)=\sum_{\ell=2}^{2J}(\ell+1/2)d_\ell P_\ell(x)P_\ell(t).
+\]
+Choose distinct real $a_i$ and positive $\alpha_i$, and put
+\[
+ f(x)=\rho(x)+\sum_i\alpha_i K(x,a_i).
+\]
+Suppose $f\ge0$ globally and $f(a_i)=0$ at all contacts. Since $\rho$ supplies the required two moments, $f$ is feasible for two functions. For any competing density $g$ of that class, the moments of $g-f$ at orders zero and one vanish. Expanding the cost and using polynomial reproduction at $a_i$ gives
+\[
+ \energy(g)-\energy(f)=\energy(g-f)+2\sum_i\alpha_i g(a_i)\ge0.
+\]
+Here the same quadratic form is used on signed differences. The contact value follows by pairing with $f-\rho$,
+$\energy(f)=-\sum_i\alpha_i\rho(a_i)$.
+If one nonreal root of $f$ is simple, then $f$ cannot be one square. This gives a strict comparison without minimizing a quartic over one-wave amplitudes.
+\page{7 \quad Rigorous finite comparisons}
+\texttt{cases.json} gives approximate contacts and weights with fixed positive integer scales $s_i$, using $\alpha_i=b_i/s_i$. The parameters are $u=(a,b)$ and the equations are
+\[
+ F(u)=(f(a_i)/s_i,\ f'(a_i)/s_i)_{i=1}^k=0
+\]
+with value rows first. In \texttt{certify.py} the block Jacobian is
+\[
+ \begin{pmatrix}
+ H\,\mathrm{diag}(b)+\mathrm{diag}(f'(a_i)/s_i)&G\\
+ Q\,\mathrm{diag}(b)+\mathrm{diag}(f''(a_i)/s_i)&H^t
+ \end{pmatrix},\qquad
+ \begin{aligned}
+ G_{ij}&= K(a_i,a_j)/(s_i s_j),\\
+ H_{ij}&= \partial_2 K(a_i,a_j)/(s_i s_j),\\
+ Q_{ij}&= \partial_1\partial_2 K(a_i,a_j)/(s_i s_j).
+ \end{aligned}
+\]
+For each center $v$ obtained from the parsed midpoints, take the closed max-norm box $X$ of radius $r=10^{-100}$. With $A=F'(v)^{-1}$ the checker encloses
+\[
+ -AF(v)+(I-AF'(X))[-r,r]^{2k}\subset(-r,r)^{2k}.
+\]
+Consequently $u\mapsto u-AF(u)$ maps $X$ into itself by the integral mean value formula. Brouwer gives a zero. Throughout $X$ the contacts are distinct and the weights positive.
+
+\subt{Checking every complex root that remains}
+At the exact zero, $\prod_i(x-a_i)^2$ divides $f$. Polynomial long division in ball arithmetic encloses the quotient $h$ without needing to infer exact divisibility from tiny remainders. Its leading coefficient is positive and its degree is $D=2(J-k)$. If $D>0$, the code checks $D$ pairwise disjoint complex disks of radius $R=10^{-8}$ missing the real axis. At every center $t$, write $h(t+z)=\sum c_jz^j$. The check is
+\[
+ |c_0|+\sum_{j=2}^D|c_j|R^j<|c_1|R .
+\]
+By Rouch\'e each disk encloses a single simple root. Hence $h>0$ on the real line. The check uses 1400-bit ball arithmetic.
+
+\textbf{Results.} For $J=1,2$ the quotient is constant. For $J=3,\ldots,20$ the certified degrees in order are
+\[
+ 2,\ 2,\ 4,\ 4,\ 4,\ 6,\ 6,\ 8,\ 8,\ 10,\ 10,\ 10,\ 12,\ 12,\ 14,\ 14,\ 16,\ 16.
+\]
+Page 6 gives the desired strict inequality in these eighteen cases.
+\page{8 \quad What persists at higher resolution?}
+\includegraphics[width=\linewidth]{flux.png}
+
+{\small Left, optimal two-wave energy densities and the continuous part of the unrestricted solution. The latter also has an atom of mass $1/8$ at zero. Right, zeros of the optimal density at $J=20$ in the complex plane. One real contact lies outside the displayed region.}
+\subt{Checks and remaining obstruction}
+The certificates give $E_2(3)\approx 0.000296498$ and $E_2(20)\approx 0.000243787$. The independent script integrates the squared double primitive and checks the first variation on monomials with the affine components removed. The comparisons on page 7 rely on the ball enclosures.
+
+For larger $J$, proving that some nonreal root has odd multiplicity would suffice. Merely counting real contacts can miss a residual factor which is itself a square. Convergence toward a singular beam and the matching order estimates likewise allow the two costs to coincide. We have no argument that rules this out uniformly in $J$.
+
+\subt{Physical sources and scope}
+[1] S. Ma et al., \emph{Einstein--Klein--Gordon system via Cauchy-characteristic evolution: Computation of memory and ringdown tail}, \href{https://arxiv.org/abs/2409.06141v2}{arXiv:2409.06141v2}, especially Eqs.\ (39)--(42). The scalar-driven term motivates our choice of observable.
+
+[2] \'E. \'E. Flanagan and D. A. Nichols, \emph{Conserved charges of the extended Bondi--Metzner--Sachs algebra}, \href{https://arxiv.org/abs/1510.03386v5}{arXiv:1510.03386v5}, Sec.\ IV C. Projection and the split between ordinary and null contributions.
+
+The question about one versus two time functions at fixed momentum and angular cutoff is posed here. We do not claim to predict the total signal of a particular source.
+\end{document}
